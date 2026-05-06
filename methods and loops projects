@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Methods and Loops Project</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .box {
+            border: 2px solid #333;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎲 Random Numbers Generator</h2>
+    <p id="numbers"></p>
+
+    <h3>📅 Current Date</h3>
+    <p id="date"></p>
+
+    <h3>🔢 Rounded Number</h3>
+    <p id="rounded"></p>
+
+    <button onclick="runProject()">Generate</button>
+</div>
+
+<script>
+function runProject() {
+
+    // 1. LOOP: Generate random numbers
+    let output = "";
+    for (let i = 1; i <= 5; i++) {
+        let num = Math.random() * 100;  // random number
+        output += num.toFixed(2) + "<br>"; // round to 2 decimal places
+    }
+    document.getElementById("numbers").innerHTML = output;
+
+    // 2. METHOD: Get current date
+    let today = new Date();
+    document.getElementById("date").innerHTML = today.toDateString();
+
+    // 3. METHOD: Rounded number
+    let randomNumber = Math.random() * 50;
+    let roundedNumber = Math.round(randomNumber);
+    document.getElementById("rounded").innerHTML = roundedNumber;
+}
+</script>
+
+</body>
+</html>
